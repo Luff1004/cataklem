@@ -19,7 +19,9 @@ pack nodebug > artifact.html
 { echo "$HEAD"; echo '<script>window.CATAKLEM_LOCAL=1</script>'; cat artifact.html; echo '</body></html>'; } > index.html
 { echo "$HEAD"; echo '<script>window.CATAKLEM_LOCAL=1</script>'; pack; echo '</body></html>'; } > dev.html
 mkdir -p docs
-{ echo "$HEAD"; cat artifact.html; echo '</body></html>'; } > docs/index.html
+# 홈 화면 설치용 앱 설정은 웹 배포본에만 넣음
+APP='<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">'
+{ echo "${HEAD/<\/head>/$APP</head>}"; cat artifact.html; echo '</body></html>'; } > docs/index.html
 touch docs/.nojekyll
 # desktop build: same page, fonts from the local folder instead of Google
 mkdir -p desktop/app
